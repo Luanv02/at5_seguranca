@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <style>
+        body 
+        { 
+            background-color: #e0e0e0;
+            font-family: sans-serif;
+        }
+    </style>
+    <script>
+        function copiarParaFrame2() {
+            const texto = document.getElementById('txt1').value;
+            parent.frames['frame_two'].document.getElementById('txt2').value = texto;
+        }
+
+        function copiarParaFrame1() {
+            const textoNoFrame2 = parent.frames['frame_two'].document.getElementById('txt2').value;
+            document.getElementById('txt1').value = textoNoFrame2;
+        }
+    </script>
+</head>
+<body>
+    <h3>Frame 1</h3>
+    <textarea id="txt1" rows="4" cols="30"></textarea><br>
+    <button onclick="copiarParaFrame2()">Copiar para Frame 2</button>
+</body>
+</html>
